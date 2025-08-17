@@ -17,7 +17,7 @@ public class UserService {
 
     public User registerUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRole("USER"); // по умолчанию обычный пользователь
+        user.setRole("USER");
         return userRepository.save(user);
     }
 

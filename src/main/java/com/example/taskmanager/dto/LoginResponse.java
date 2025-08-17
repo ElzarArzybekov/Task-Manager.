@@ -9,7 +9,6 @@ public class LoginResponse {
         this.message = message;
     }
 
-    // Getters
     public String getToken() { return token; }
     public String getMessage() { return message; }
 }

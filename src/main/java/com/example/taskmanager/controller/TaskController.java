@@ -27,7 +27,6 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    // CREATE
     @PostMapping
     public ResponseEntity<Task> createTask(@RequestBody @Valid Task task, Authentication auth) {
         String username = auth.getName();
@@ -38,14 +37,12 @@ public class TaskController {
         return ResponseEntity.ok(createdTask);
     }
 
-    // READ ALL
     @GetMapping("/{id}")
     public List<Task> getAllTasks(Authentication auth) {
         String username = auth.getName();
         return taskService.getTasksByUsername(username);
     }
 
-    // UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<Task> updateTask(
             @PathVariable Long id,
@@ -70,7 +67,6 @@ public class TaskController {
         return ResponseEntity.ok(savedTask);
     }
 
-    // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id, Authentication auth) {
         Optional<Task> optionalTask = taskService.getTaskById(id);
